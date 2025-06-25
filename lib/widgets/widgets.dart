@@ -1,0 +1,9 @@
+export 'package:asistent_asistencia/widgets/datos_entrada.dart';
+export 'package:asistent_asistencia/widgets/hora.dart';
+export 'package:asistent_asistencia/widgets/listview.dart';
+export 'package:asistent_asistencia/widgets/mi_sized.dart';
+export 'package:asistent_asistencia/widgets/my_container.dart';
+export 'package:asistent_asistencia/widgets/primer_widget.dart';
+export 'package:asistent_asistencia/widgets/seleccionar_dia.dart';
+export 'package:asistent_asistencia/widgets/temas.dart';
+export 'package:asistent_asistencia/widgets/theme.dart';

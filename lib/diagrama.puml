@@ -1,0 +1,133 @@
+@startuml
+' Paquete controller
+package controller {
+  class LoginController {
+    - final TextEditingController
+    + void saveName()
+    + void dispose()
+  }
+}
+
+' Paquete database
+package database {
+  class DBHelper {
+    .. gestiona toda la interacción con SQLite ..
+  }
+}
+
+' Paquete models
+package models {
+  class Asistencia {
+    - int id
+    - int idHorario
+    - String fecha
+    - String estado
+    + +Asistencia()
+    + Map<String,dynamic> toMap()
+    + factory fromMap()
+  }
+
+  class Horario {
+    - int id
+    - String materia
+    - String dia
+    - TimeOfDay horaInicio
+    - TimeOfDay horaFin
+    + +Horario()
+    + Map<String,dynamic> toMap()
+    + factory fromMap()
+  }
+
+  class Reminder {
+    - int id
+    - String recordatorio
+    - String fecha
+    + +Reminder()
+    + Map<String,dynamic> toMap()
+    + factory fromMap()
+  }
+}
+
+' Paquete screens
+package screens {
+  class FormHorarioState {
+    - GlobalKey<FormState> _formKey
+    - String? _materia
+    - String? _diaSeleccionado
+    - TimeOfDay _horaInicio
+    - TimeOfDay _horaFin
+    - List<String> _dias
+    + Widget build(BuildContext context)
+    - void _guardarHorario()
+  }
+
+  class CardClase {
+    - List<Color> colores
+    + Horario horario
+    + int index
+    + VoidCallback? onEdit
+    + VoidCallback? onDelete
+    + CardClase(horario, index, onEdit?, onDelete?)
+    + Widget build(BuildContext context)
+  }
+
+  class ConfirmacionScreen {
+  }
+
+  class _ConfirmacionScreenState {
+    - bool _asistenciaRegistrada
+    - String fechaFormateada
+    - Asistencia nuevaAsistencia
+    + void initState()
+    + Widget build(context)
+  }
+
+  class HistorialScreen {
+  }
+
+  class _HistorialScreenState {
+    - List<Asistencia> listaAsistencias
+    + void initState()
+    - void cargarAsistencias()
+    - Future<void> eliminarAsistencia(int id)
+    + Widget build(context)
+  }
+}
+
+' Paquete services
+package services {
+  class Notifications {
+    + static final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin
+    + static Future<void> onDidReceiveNotificationResponse(NotificationResponse notificationResponse)
+    + static Future<void> init()
+    + static Future<void> mostrarNotificacion(String titulo, String body)
+    + static Future<void> mostrarNotificacionSchedule(int id, String titulo, String body, DateTime scheduleDate, String? payload)
+  }
+}
+
+' Paquete utils
+package utils {
+  class Evento {
+    - String title
+    + Evento(String title)
+    + String toString()
+  }
+}
+
+' Paquete widgets
+package widgets {
+  class ThemeProvider {
+    - bool _isDark
+    + bool getIsDark()
+    + ThemeData getCurrentTheme()
+    + void toggleTheme(bool isOn)
+  }
+}
+
+' Relaciones (dependencias principales)
+screens.FormHorarioState ..> models.Horario : usa
+screens.CardClase ..> models.Horario : usa
+screens._ConfirmacionScreenState ..> models.Asistencia : usa
+screens._HistorialScreenState ..> models.Asistencia : usa
+
+@enduml
