@@ -1,56 +1,85 @@
-# asistent_asistencia
+# NovaAssistent
 
-Proyecto Asistente de Asistencia
+NovaAssistent es una aplicación móvil desarrollada con Flutter y Dart para ayudar a los estudiantes de la universidad NovaUniversitas a recordar el registro de su asistencia en la plataforma Kabl.
 
-"NovaAssistent"
+La aplicación permite configurar el horario de clases y envía automáticamente dos recordatorios:
 
-NovaAssistent una aplicación diseñada para ayudar a los estudiantes de la universidad
-NovaUniversitas a recordar cada cierto tiempo que deben registrar su asistencia en
-la plataforma Kabl.
-Enviará una notificación antes de que inicie la clase para recordar al estudiante que
-debe registrarse en la materia correspondiente.
-Enviara dos notificaciones :
-1 (5 minutos antes de que inicie la clase)
-2 (Uno en la hora de clase)
+- Uno 5 minutos antes del inicio de la clase.
+- Uno al momento en que comienza la clase.
 
-COMENZANDO
-Estas instrucciones te permitiran obtener una copia del proyecto en funcionamiento en tu
-dispositivo para propósitos de desarrollo y pruebas.
+> Proyecto desarrollado para la materia de Ingeniería de Requisitos.
 
-PRE-REQUISITOS
+## Tecnologías utilizadas
 
-1.Tener un dispositivo Android o un emulador Android configurado
-2.Permitir la instalación de aplicaciones desde orígenes desconocidos (opcional, si
-instalas manualmente el APK)
+- Dart
+- Flutter
+- Android Studio
+- Sistema de notificaciones de Android
 
-INSTALACION
+## Interfaz inicial
 
-1.Descarga el archivo APK de la última versión desde la sección de releases de este repositorio.
-(Tambien se adjunta en la carpeta : Nombre "app-release.apk")
+![Pantalla inicial de NovaAssistent](screenshots/01-pantalla-inicial.png)
 
-2.Transfiere el archivo APK a tu dispositivo Android (si es necesario).
+Al abrir la aplicación se muestra la interfaz principal, desde la cual el usuario puede acceder a las opciones disponibles y consultar o configurar sus clases.
 
-3.Abre el archivo APK en tu dispositivo y sigue las instrucciones para instalar la aplicación.
+## Configuración del horario
 
-4.Si es la primera vez que instalas una app fuera de Google Play, asegúrate de habilitar la opción
-de instalar aplicaciones desde orígenes desconocidos en la configuración de tu dispositivo.
+![Configuración del horario de clases](screenshots/02-configuracion-horario.png)
 
-USO
-1.Abre NovaAssistent y configura tu horario de clases.
+En esta sección el usuario registra o selecciona sus materias y sus horarios. Estos datos se utilizan para determinar cuándo deben enviarse las notificaciones de asistencia.
 
-2.La aplicación enviará automáticamente las notificaciones según el horario configurado.
+## Recordatorios de asistencia
 
-3.Recibe recordatorios antes y durante tus clases para no olvidar registrar tu asistencia en Kabl.
+![Recordatorio de asistencia](screenshots/03-recordatorio-asistencia.png)
 
-CONSTRUIDO CON
+Cuando se acerca una clase, la aplicación envía una notificación para recordar al estudiante que debe registrar su asistencia en la plataforma Kabl. Se envía otro recordatorio a la hora de inicio de la clase.
 
-1.Android Studio
-2.Flutter
-3.Dart
+## Funcionamiento general
 
-This project is a starting point for a Flutter application.
+1. El usuario abre NovaAssistent.
+2. Configura su horario y las materias correspondientes.
+3. La aplicación guarda la información y programa las notificaciones.
+4. Antes de cada clase, NovaAssistent envía un recordatorio.
+5. A la hora de inicio también envía una segunda notificación.
+6. El estudiante utiliza el recordatorio para ingresar a Kabl y registrar su asistencia.
 
-A few resources to get you started if this is your first Flutter project:
+## Requisitos previos
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter instalado
+- Android Studio instalado
+- Un dispositivo Android o emulador configurado
+- Permisos de notificación habilitados en el dispositivo
+
+## Instalación y ejecución
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/Marichat31/App-NovaAssistent.git
+   cd App-NovaAssistent
+   ```
+
+2. Instala las dependencias:
+
+   ```bash
+   flutter pub get
+   ```
+
+3. Conecta un dispositivo Android o inicia un emulador, y verifica que Flutter lo detecte:
+
+   ```bash
+   flutter devices
+   ```
+
+4. Ejecuta la aplicación:
+
+   ```bash
+   flutter run
+   ```
+
+5. Cuando la app lo solicite, acepta el permiso de notificaciones.
+
+## Autora
+
+**Maria Juarez Matias**
+[LinkedIn](https://www.linkedin.com/in/maria-juárez-matías-744219426) · matiasmaria932004@gmail.com
