@@ -18,19 +18,19 @@ La aplicación permite configurar el horario de clases y envía automáticamente
 
 ## Interfaz inicial
 
-![Pantalla inicial de NovaAssistent](screenshots/01-pantalla-inicial.png)
+![Pantalla inicial de NovaAssistent](screenshots/screenshots/01-pantalla-inicial.png)
 
 Al abrir la aplicación se muestra la interfaz principal, desde la cual el usuario puede acceder a las opciones disponibles y consultar o configurar sus clases.
 
 ## Configuración del horario
 
-![Configuración del horario de clases](screenshots/02-configuracion-horario.png)
+![Configuración del horario de clases](screenshots/screenshots/02-configuracion-horario.png)
 
 En esta sección el usuario registra o selecciona sus materias y sus horarios. Estos datos se utilizan para determinar cuándo deben enviarse las notificaciones de asistencia.
 
 ## Recordatorios de asistencia
 
-![Recordatorio de asistencia](screenshots/03-recordatorio-asistencia.png)
+![Recordatorio de asistencia](screenshots/screenshots/03-recordatorio-asistencia.png)
 
 Cuando se acerca una clase, la aplicación envía una notificación para recordar al estudiante que debe registrar su asistencia en la plataforma Kabl. Se envía otro recordatorio a la hora de inicio de la clase.
 
